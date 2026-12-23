@@ -12,9 +12,15 @@ let saved = JSON.parse(localStorage.getItem('player') || 'null');
 if (param && saved && saved.code !== param) saved = null;
 $('code').value = param;
 wire(io_);
+function translate() {
+  const q = s => document.querySelector(s);
+  q('#f h1').textContent = tr('join'); $('code').placeholder = tr('code'); $('name').placeholder = tr('name');
+  q('#f button').textContent = tr('joinBtn'); q('#entry button').textContent = tr('send');
+  document.querySelectorAll('[data-t]').forEach(b => b.textContent = tr(b.dataset.t));
+}
 let color = 0, last = null, screen = '', drawing = false;
-['Black', 'Red', 'Blue', 'Green', 'Eraser', 'Clear all'].forEach((name, i) => {
-  const b = el('button', name, 'go'); b.onclick = () => i === 5 ? io_.emit('clear') : color = i; $('tools').append(b, ' ');
+['black', 'red', 'blue', 'green', 'eraser', 'clear'].forEach((name, i) => {
+  const b = el('button', tr(name), 'go'); b.dataset.t = name; b.onclick = () => i === 5 ? io_.emit('clear') : color = i; $('tools').append(b, ' ');
 });
 const pad = $('pad');
 const point = e => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
@@ -22,43 +28,45 @@ pad.onpointerdown = e => { if (!drawing) return; pad.setPointerCapture(e.pointer
 pad.onpointermove = e => { if (!drawing || !last) return; const p = point(e), k = [...last, ...p, color]; paint(k); io_.emit('stroke', k); last = p; };
 pad.onpointerup = pad.onpointercancel = () => last = null;
 $('entry').onsubmit = e => { e.preventDefault(); $('oops').textContent = ''; io_.emit('text', $('text').value); $('text').value = ''; };
-io_.on('oops', t => $('oops').textContent = t);
+io_.on('oops', t => $('oops').textContent = tr(t));
 function join(data) {
   io_.emit('join', data, r => {
-    if (r.error) { saved = null; $('f').hidden = false; $('m').replaceChildren(); $('err').textContent = r.error; return; }
+    if (r.error) { saved = null; $('f').hidden = false; $('m').replaceChildren(); $('err').textContent = tr(r.error); return; }
     saved = r; localStorage.setItem('player', JSON.stringify(r)); $('f').hidden = true;
   });
 }
+translate();
 io_.on('connect', () => saved && join(saved));
 $('f').onsubmit = e => { e.preventDefault(); join({ code: $('code').value, name: $('name').value }); };
 io_.on('state', s => {
+  lang = s.lang; document.documentElement.lang = lang; translate();
   const m = $('m'), me = s.me; m.replaceChildren(); clearInterval(ticker);
   const next = t => { if (!me.vip) return; const b = el('button', t, 'go'); b.onclick = () => io_.emit('next'); m.append(b); };
-  m.append(el('p', me.name + ': ' + me.score + ' points'));
+  m.append(el('p', tr('points', me.name, me.score)));
   const key = s.phase + s.round + s.turn;
   if (key !== screen) { screen = key; $('text').value = ''; $('oops').textContent = ''; }
   drawing = s.phase === 'drawing' && me.actor;
   pad.hidden = !(s.mode === 'draw' && (drawing || ['drawing', 'reveal'].includes(s.phase)));
   $('tools').hidden = !drawing;
-  const ask = s.phase === 'setword' && me.actor ? 'Secret word' : s.phase === 'guessing' && me.myTurn ? 'A letter, or the whole word' : s.phase === 'drawing' && !me.actor && !me.solved ? 'What is it?' : '';
+  const ask = s.phase === 'setword' && me.actor ? tr('secret') : s.phase === 'guessing' && me.myTurn ? tr('letter') : s.phase === 'drawing' && !me.actor && !me.solved ? tr('what') : '';
   $('entry').hidden = !ask; $('text').placeholder = ask;
-  if (s.phase === 'lobby') { if (me.vip) m.append(modePicker(io_, s.mode)); m.append(el('p', 'Game: ' + MODES[s.mode])); m.append(el('h1', "You're in"), el('p', me.vip ? 'Start when everyone has joined.' : 'Waiting for the game to start.')); next('Start game'); }
-  else if (s.phase === 'end') { m.append(el('h1', 'You finished number ' + (s.players.findIndex(p => p.score === me.score) + 1))); next('Play again'); }
+  if (s.phase === 'lobby') { if (me.vip) m.append(modePicker(io_, s.mode)); m.append(el('p', tr('game', tr(s.mode)))); m.append(el('h1', tr('in')), el('p', tr(me.vip ? 'startWhen' : 'waiting'))); next(tr('startGame')); }
+  else if (s.phase === 'end') { m.append(el('h1', tr('finished', s.players.findIndex(p => p.score === me.score) + 1))); next(tr('again')); }
   else if (s.mode !== 'trivia') {
     const t = el('p'); m.append(t);
     if (me.options) me.options.forEach((w, i) => { const b = el('button', w, 'go'); b.onclick = () => io_.emit('choose', i); m.append(b, ' '); });
     if (s.mask) m.append(el('h1', spaced(s.word || s.mask)));
-    if (s.mode === 'hangman' && s.mask) m.append(el('p', 'Tries left: ' + (6 - s.wrong) + ' · Used: ' + s.letters.join(' ')));
-    if (s.turn && !me.myTurn) m.append(el('p', s.turn + ' is guessing'));
-    if (me.solved) m.append(el('p', 'You got it!'));
-    if (!ask && !me.options && s.phase !== 'reveal' && !drawing) m.append(el('p', 'Watch the TV.'));
-    if (s.note) m.append(el('p', s.note));
-    if (s.phase === 'reveal') { t.textContent = '+' + me.gained + ' this turn'; next('Next'); } else countdown(t, s.left);
+    if (s.mode === 'hangman' && s.mask) m.append(el('p', tr('tries', 6 - s.wrong, s.letters.join(' '))));
+    if (s.turn && !me.myTurn) m.append(el('p', tr('guessing', s.turn)));
+    if (me.solved) m.append(el('p', tr('got')));
+    if (!ask && !me.options && s.phase !== 'reveal' && !drawing) m.append(el('p', tr('watch')));
+    if (s.note) m.append(el('p', tr(...s.note)));
+    if (s.phase === 'reveal') { t.textContent = tr('thisTurn', me.gained); next(tr('next')); } else countdown(t, s.left);
   }
   else {
     const t = el('p'); m.append(t, answers(s.question, me.answer, s.phase === 'question' && me.answer === null ? i => io_.emit('answer', i) : null));
-    if (s.phase === 'question') { countdown(t, s.left); if (me.answer !== null) m.append(el('p', 'Answer locked in. Watch the TV.')); }
-    else { t.textContent = me.gained ? 'Correct! +' + me.gained : 'No points this round'; next('Next'); }
+    if (s.phase === 'question') { countdown(t, s.left); if (me.answer !== null) m.append(el('p', tr('locked'))); }
+    else { t.textContent = me.gained ? tr('correct', me.gained) : tr('noRound'); next(tr('next')); }
   }
 });
 </script>

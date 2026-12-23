@@ -1,5 +1,106 @@
-[{"q":"Which planet has the most known moons?","a":["Jupiter","Saturn","Uranus","Neptune"],"c":1},
-{"q":"What is the capital of Australia?","a":["Sydney","Melbourne","Canberra","Perth"],"c":2},
-{"q":"How many strings does a standard violin have?","a":["4","5","6","7"],"c":0},
-{"q":"Which ocean is the largest?","a":["Atlantic","Indian","Arctic","Pacific"],"c":3},
-{"q":"What is the chemical symbol for gold?","a":["Ag","Au","Gd","Go"],"c":1}]
+{
+ "en": [
+  {
+   "q": "Which planet has the most known moons?",
+   "a": [
+    "Jupiter",
+    "Saturn",
+    "Uranus",
+    "Neptune"
+   ],
+   "c": 1
+  },
+  {
+   "q": "What is the capital of Australia?",
+   "a": [
+    "Sydney",
+    "Melbourne",
+    "Canberra",
+    "Perth"
+   ],
+   "c": 2
+  },
+  {
+   "q": "How many strings does a standard violin have?",
+   "a": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "c": 0
+  },
+  {
+   "q": "Which ocean is the largest?",
+   "a": [
+    "Atlantic",
+    "Indian",
+    "Arctic",
+    "Pacific"
+   ],
+   "c": 3
+  },
+  {
+   "q": "What is the chemical symbol for gold?",
+   "a": [
+    "Ag",
+    "Au",
+    "Gd",
+    "Go"
+   ],
+   "c": 1
+  }
+ ],
+ "pt": [
+  {
+   "q": "Qual é o planeta com mais luas conhecidas?",
+   "a": [
+    "Júpiter",
+    "Saturno",
+    "Úrano",
+    "Neptuno"
+   ],
+   "c": 1
+  },
+  {
+   "q": "Qual é a capital da Austrália?",
+   "a": [
+    "Sydney",
+    "Melbourne",
+    "Camberra",
+    "Perth"
+   ],
+   "c": 2
+  },
+  {
+   "q": "Quantas cordas tem um violino normal?",
+   "a": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "c": 0
+  },
+  {
+   "q": "Qual é o maior oceano?",
+   "a": [
+    "Atlântico",
+    "Índico",
+    "Ártico",
+    "Pacífico"
+   ],
+   "c": 3
+  },
+  {
+   "q": "Qual é o símbolo químico do ouro?",
+   "a": [
+    "Ag",
+    "Au",
+    "Gd",
+    "Go"
+   ],
+   "c": 1
+  }
+ ]
+}

@@ -12,16 +12,17 @@ const BASE = process.env.PUBLIC_URL || `http://${lan ? lan.address : 'localhost'
 const newCode = () => { let c; do c = Array.from({ length: 4 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.random() * 23 | 0]).join(''); while (rooms.has(c)); return c; };
 
 const list = r => [...r.players.values()];
-const norm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
+const norm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[-\s]+/g, ' ').trim();
 const actor = r => list(r)[r.i];               // sets the hangman word, or draws
 const guessers = r => list(r).filter(p => p !== actor(r));
 const hidden = r => [...r.word].map(c => c === ' ' || r.letters.includes(c) ? c : '_').join('');
 
 // Answers and secret words leave the server only for the person who needs them, or at the reveal.
 function view(r, p) {
-  const show = r.phase === 'reveal', a = r.mode !== 'trivia' && actor(r), q = questions[r.i];
+  const show = r.phase === 'reveal', a = r.mode !== 'trivia' && actor(r), q = questions[r.lang][r.i];
   return {
-    code: r.code, mode: r.mode, phase: r.phase, round: r.i + 1, total: r.mode === 'trivia' ? questions.length : r.players.size,
+    lang: r.lang,
+    code: r.code, mode: r.mode, phase: r.phase, round: r.i + 1, total: r.mode === 'trivia' ? questions[r.lang].length : r.players.size,
     left: Math.max(0, r.deadline - Date.now()),
     question: r.mode === 'trivia' && q && ['question', 'reveal'].includes(r.phase) ? { q: q.q, a: q.a, c: show ? q.c : null } : null,
     actor: a ? a.name : null,
@@ -45,7 +46,7 @@ function phase(r, name, ms, onTimeout) {
 }
 function reveal(r, note) {
   if (['reveal', 'end', 'lobby'].includes(r.phase)) return;
-  if (r.mode === 'trivia') for (const p of r.players.values()) if (p.answer === questions[r.i].c) add(p, 500 + Math.round(500 * (r.deadline - p.at) / TIME));
+  if (r.mode === 'trivia') for (const p of r.players.values()) if (p.answer === questions[r.lang][r.i].c) add(p, 500 + Math.round(500 * (r.deadline - p.at) / TIME));
   clearTimeout(r.timer); r.phase = 'reveal'; r.turn = null; r.note = note || ''; send(r);
 }
 const add = (p, n) => { p.score += n; p.gained += n; };
@@ -54,16 +55,16 @@ function nextRound(r) {
   Object.assign(r, { word: '', letters: [], wrong: 0, turn: null, note: '', strokes: [] });
   for (const p of r.players.values()) Object.assign(p, { answer: null, gained: 0, solved: false });
   if (everyone(r).length) io.to(everyone(r)).emit('canvas', []);
-  if (r.i >= (r.mode === 'trivia' ? questions.length : r.players.size)) { r.phase = 'end'; return send(r); }
+  if (r.i >= (r.mode === 'trivia' ? questions[r.lang].length : r.players.size)) { r.phase = 'end'; return send(r); }
   if (r.mode === 'trivia') return phase(r, 'question', TIME, () => reveal(r));
-  if (r.mode === 'hangman') return phase(r, 'setword', 60000, () => reveal(r, 'No word was set.'));
-  r.options = [...words].sort(() => Math.random() - 0.5).slice(0, 3);
+  if (r.mode === 'hangman') return phase(r, 'setword', 60000, () => reveal(r, ['noWord']));
+  r.options = [...words[r.lang]].sort(() => Math.random() - 0.5).slice(0, 3);
   phase(r, 'choose', 20000, () => startDrawing(r, 0));
 }
-function startDrawing(r, n) { r.word = r.options[n]; phase(r, 'drawing', 75000, () => reveal(r, 'Time is up.')); }
+function startDrawing(r, n) { r.word = r.options[n]; phase(r, 'drawing', 75000, () => reveal(r, ['timeUp'])); }
 function passTurn(r) {
   const g = guessers(r).filter(p => p.socket), all = list(r);
-  if (!g.length) return reveal(r, 'No one left to guess.');
+  if (!g.length) return reveal(r, ['noGuessers']);
   const from = r.turn ? all.indexOf(r.turn) : r.i;
   r.turn = all.map((_, k) => all[(from + 1 + k) % all.length]).find(p => g.includes(p));
   phase(r, 'guessing', 30000, () => passTurn(r));
@@ -76,11 +77,11 @@ function hang(r, p, text) {
     r.letters.push(t);
     const hits = [...r.word].filter(c => c === t).length;
     if (hits) add(p, 100 * hits); else r.wrong++;
-    r.note = p.name + ' tried ' + t;
-    if (!hidden(r).includes('_')) return reveal(r, p.name + ' completed the word!');
-  } else if (t === r.word) { add(p, 500); return reveal(r, p.name + ' solved it!'); }
-  else { r.wrong++; r.note = p.name + ' guessed ' + t; }
-  if (r.wrong >= 6) { add(actor(r), 500); return reveal(r, 'Out of tries. The word setter scores.'); }
+    r.note = ['tried', p.name, t];
+    if (!hidden(r).includes('_')) return reveal(r, ['completed', p.name]);
+  } else if (t === r.word) { add(p, 500); return reveal(r, ['solved', p.name]); }
+  else { r.wrong++; r.note = ['guessed', p.name, t]; }
+  if (r.wrong >= 6) { add(actor(r), 500); return reveal(r, ['outOfTries']); }
   passTurn(r);
 }
 function advance(r) {
@@ -95,7 +96,7 @@ io.on('connection', s => {
   s.on('host', async (saved, cb) => {
     if (typeof cb !== 'function') return;
     let r = saved && rooms.get(saved.code);
-    if (!r || r.key !== saved.key) { r = { code: newCode(), key: randomUUID(), players: new Map(), mode: 'trivia', phase: 'lobby', i: -1, deadline: 0, word: '', letters: [], wrong: 0, strokes: [], touched: Date.now() }; rooms.set(r.code, r); }
+    if (!r || r.key !== saved.key) { r = { code: newCode(), key: randomUUID(), players: new Map(), mode: 'trivia', lang: 'en', phase: 'lobby', i: -1, deadline: 0, word: '', letters: [], wrong: 0, strokes: [], touched: Date.now() }; rooms.set(r.code, r); }
     room = r; r.tv = s.id;
     const url = `${process.env.VERCEL ? 'https://' + s.handshake.headers.host : BASE}/play.html?room=${r.code}`;
     cb({ code: r.code, key: r.key, url, qr: await QR.toDataURL(url, { width: 400, margin: 1 }) }); send(r); s.emit('canvas', r.strokes);
@@ -103,12 +104,12 @@ io.on('connection', s => {
   s.on('join', (d, cb) => {
     if (typeof cb !== 'function') return;
     const r = rooms.get(String(d?.code || '').toUpperCase());
-    if (!r) return cb({ error: 'No game has that code. Check the TV and try again.' });
+    if (!r) return cb({ error: 'noRoom' });
     let p = r.players.get(d.token);
     if (!p) {
       const name = String(d.name || '').trim().slice(0, 14);
-      if (!name) return cb({ error: 'Type your name to join.' });
-      if (r.players.size >= 8) return cb({ error: 'This room is full.' });
+      if (!name) return cb({ error: 'needName' });
+      if (r.players.size >= 8) return cb({ error: 'full' });
       p = { token: randomUUID(), name, score: 0, answer: null, gained: 0, solved: false }; r.players.set(p.token, p);
     }
     room = r; player = p; p.socket = s.id; cb({ token: p.token, code: r.code }); send(r); s.emit('canvas', r.strokes);
@@ -116,6 +117,7 @@ io.on('connection', s => {
   const host = () => room && (room.tv === s.id || (player && player === list(room)[0]));
   const acting = name => player && room.phase === name && player === actor(room);
   s.on('mode', m => { if (host() && room.phase === 'lobby' && ['trivia', 'hangman', 'draw'].includes(m)) { room.mode = m; send(room); } });
+  s.on('lang', l => { if (host() && room.phase === 'lobby' && ['en', 'pt'].includes(l)) { room.lang = l; send(room); } });
   s.on('next', () => { if (host()) advance(room); });
   s.on('answer', n => {
     if (!player || room.phase !== 'question' || player.answer !== null || ![0, 1, 2, 3].includes(n) || Date.now() > room.deadline) return;
@@ -132,14 +134,14 @@ io.on('connection', s => {
     if (!player || typeof text !== 'string') return;
     const r = room, t = norm(text.slice(0, 30));
     if (acting('setword')) {
-      if (!/^[A-Z ]{2,20}$/.test(t)) return s.emit('oops', 'Use 2 to 20 letters.');
+      if (!/^[A-Z ]{2,20}$/.test(t)) return s.emit('oops', 'letters');
       r.word = t; passTurn(r);
     } else if (r.phase === 'guessing' && player === r.turn) hang(r, player, t);
     else if (r.phase === 'drawing' && player !== actor(r) && !player.solved) {
-      if (t !== norm(r.word)) return s.emit('oops', 'Not it. Try again.');
+      if (t !== norm(r.word)) return s.emit('oops', 'notIt');
       const place = guessers(r).filter(p => p.solved).length;
       player.solved = true; add(player, [1000, 750, 500][place] || 300); add(actor(r), 200);
-      if (guessers(r).every(p => p.solved || !p.socket)) reveal(r, 'Everyone got it!'); else send(r);
+      if (guessers(r).every(p => p.solved || !p.socket)) reveal(r, ['everyone']); else send(r);
     }
   });
   s.on('disconnect', () => { if (player && player.socket === s.id) { player.socket = null; if (room.turn === player && room.phase === 'guessing') passTurn(room); else send(room); } });
