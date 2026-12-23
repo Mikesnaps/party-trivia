@@ -1,0 +1,1 @@
+{"functions":{"api/socket-io.js":{"maxDuration":300}},"rewrites":[{"source":"/","destination":"/tv.html"},{"source":"/api/socket-io/(.*)","destination":"/api/socket-io"}]}

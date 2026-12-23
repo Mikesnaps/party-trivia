@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css">
+<title>Party Games: TV</title><main id="m">Connecting…</main><canvas id="pad" width="800" height="600" hidden></canvas>
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script><script src="common.js"></script>
+<script>
+const io_ = connect(); let info; wire(io_);
+io_.on('connect', () => io_.emit('host', JSON.parse(sessionStorage.getItem('host') || 'null'), r => { info = r; sessionStorage.setItem('host', JSON.stringify(r)); }));
+io_.on('state', s => {
+  const m = $('m'); m.replaceChildren(); clearInterval(ticker);
+  const button = t => { const b = el('button', t, 'go'); b.onclick = () => io_.emit('next'); m.append(b); };
+  const board = () => { const u = el('ul'); s.players.forEach(p => u.append(el('li', p.name + ': ' + p.score + (p.online ? '' : ' (reconnecting)')))); m.append(u); };
+  $('pad').hidden = !(s.mode === 'draw' && ['drawing', 'reveal'].includes(s.phase));
+  if (s.phase === 'lobby') {
+    m.append(modePicker(io_, s.mode));
+    const img = el('img'); img.src = info.qr; img.alt = 'QR code to join';
+    m.append(el('h1', 'Room ' + s.code), img, el('p', 'Scan to join, or open ' + info.url));
+    m.append(el('p', s.players.length + ' of 8 players: ' + s.players.map(p => p.name).join(', ')));
+    if (s.players.length >= (s.mode === 'trivia' ? 1 : 2)) button('Start ' + MODES[s.mode]); else if (s.players.length) m.append(el('p', 'This game needs 2 players.'));
+  } else if (s.phase === 'end') {
+    m.append(el('h1', s.players.length ? s.players[0].score ? s.players[0].name + ' wins!' : 'No points this time' : 'Game over')); board(); button('Play again');
+  } else if (s.mode !== 'trivia') {
+    const t = el('p');
+    m.append(el('p', MODES[s.mode] + ' · turn ' + s.round + ' of ' + s.total), t);
+    if (s.phase === 'setword') m.append(el('h1', s.actor + ' is choosing a word'));
+    if (s.phase === 'choose') m.append(el('h1', s.actor + ' is picking what to draw'));
+    if (s.mask) m.append(el('h1', spaced(s.word || s.mask)));
+    if (s.mode === 'hangman' && s.mask) m.append(el('p', 'Tries left: ' + (6 - s.wrong) + ' · Used: ' + s.letters.join(' ')));
+    if (s.turn) m.append(el('p', s.turn + ', your turn'));
+    if (s.note) m.append(el('p', s.note));
+    if (s.phase === 'reveal') { board(); button('Next'); } else countdown(t, s.left);
+  } else {
+    const t = el('p');
+    m.append(el('p', 'Question ' + s.round + ' of ' + s.total), el('h1', s.question.q), t, answers(s.question));
+    if (s.phase === 'question') { countdown(t, s.left); m.append(el('p', s.players.filter(p => p.answered).length + ' of ' + s.players.length + ' answered')); }
+    else { board(); button('Next'); }
+  }
+});
+</script>
