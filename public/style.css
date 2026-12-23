@@ -11,3 +11,8 @@ input{display:block;width:100%;max-width:22rem;margin:1rem auto}
 ul{list-style:none;padding:0;font-size:clamp(1.1rem,3.5vmin,2.2rem);line-height:1.8}
 img{width:min(38vmin,400px);border-radius:12px}
 canvas{background:#fff;border-radius:12px;width:min(100%,100vh);max-height:60vh;aspect-ratio:4/3;touch-action:none}[hidden]{display:none!important}
+.dots{display:flex;gap:4px;justify-content:center;margin:10px auto;max-width:600px}
+.dot{flex:1;min-width:0;max-width:44px;aspect-ratio:1;padding:0;border:2px solid #fff;border-radius:50%;cursor:pointer}
+.dot.picked{outline:3px solid #ffd23f;outline-offset:1px;transform:scale(1.15)}
+#tools .go.picked{outline:4px solid #ffd23f}
+.lanes div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}

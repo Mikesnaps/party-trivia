@@ -11,7 +11,7 @@ io_.on('state', s => {
   const board = () => { const u = el('ul'); s.players.forEach(p => u.append(el('li', p.name + ': ' + p.score + (p.online ? '' : ' ' + tr('reconnecting'))))); m.append(u); };
   $('pad').hidden = !(s.mode === 'draw' && ['drawing', 'reveal'].includes(s.phase));
   if (s.phase === 'lobby') {
-    m.append(modePicker(io_, s.mode));
+    m.append(modePicker(io_, s.mode, s.lane, s.lanes));
     const img = el('img'); img.src = info.qr; img.alt = 'QR code to join';
     m.append(el('h1', tr('room', s.code)), img, el('p', tr('scan', info.url)));
     m.append(el('p', tr('players', s.players.length, s.players.map(p => p.name).join(', '))));
@@ -30,7 +30,7 @@ io_.on('state', s => {
     if (s.phase === 'reveal') { board(); button(tr('next')); } else countdown(t, s.left);
   } else {
     const t = el('p');
-    m.append(el('p', tr('question', s.round, s.total)), el('h1', s.question.q), t, answers(s.question));
+    m.append(el('p', s.title + ' · ' + tr('question', s.round, s.total)), el('h1', s.question.q), t, answers(s.question));
     if (s.phase === 'question') { countdown(t, s.left); m.append(el('p', tr('answered', s.players.filter(p => p.done).length, s.players.length))); }
     else { board(); button(tr('next')); }
   }

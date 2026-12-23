@@ -1,6 +1,6 @@
 const express = require('express'), http = require('http'), os = require('os');
 const { Server } = require('socket.io'), QR = require('qrcode'), { randomUUID } = require('crypto');
-const questions = require('../questions.json'), words = require('../words.json');
+const trivias = require('../trivias.json'), words = require('../words.json');
 const app = express(), server = http.createServer(app), io = new Server(server, { maxHttpBufferSize: 2000 });
 // Accept the Socket.IO path with or without the /api/socket-io prefix.
 for (const event of ['request', 'upgrade']) server.prependListener(event, req => { req.url = req.url.replace(/^\/api\/socket-io(?=\/socket\.io)/, ''); });
@@ -19,10 +19,10 @@ const hidden = r => [...r.word].map(c => c === ' ' || r.letters.includes(c) ? c 
 
 // Answers and secret words leave the server only for the person who needs them, or at the reveal.
 function view(r, p) {
-  const show = r.phase === 'reveal', a = r.mode !== 'trivia' && actor(r), q = questions[r.lang][r.i];
+  const show = r.phase === 'reveal', a = r.mode !== 'trivia' && actor(r), q = r.quiz && r.quiz.questions[r.lang][r.i];
   return {
     lang: r.lang,
-    code: r.code, mode: r.mode, phase: r.phase, round: r.i + 1, total: r.mode === 'trivia' ? questions[r.lang].length : r.players.size,
+    code: r.code, mode: r.mode, phase: r.phase, round: r.i + 1, lane: r.lane, title: r.quiz && r.quiz.title[r.lang], lanes: trivias.map(t => ({ id: t.id, title: t.title[r.lang] })), total: r.mode === 'trivia' ? (r.quiz ? r.quiz.questions[r.lang].length : 0) : r.players.size,
     left: Math.max(0, r.deadline - Date.now()),
     question: r.mode === 'trivia' && q && ['question', 'reveal'].includes(r.phase) ? { q: q.q, a: q.a, c: show ? q.c : null } : null,
     actor: a ? a.name : null,
@@ -46,16 +46,17 @@ function phase(r, name, ms, onTimeout) {
 }
 function reveal(r, note) {
   if (['reveal', 'end', 'lobby'].includes(r.phase)) return;
-  if (r.mode === 'trivia') for (const p of r.players.values()) if (p.answer === questions[r.lang][r.i].c) add(p, 500 + Math.round(500 * (r.deadline - p.at) / TIME));
+  if (r.mode === 'trivia') for (const p of r.players.values()) if (p.answer === r.quiz.questions[r.lang][r.i].c) add(p, 500 + Math.round(500 * (r.deadline - p.at) / TIME));
   clearTimeout(r.timer); r.phase = 'reveal'; r.turn = null; r.note = note || ''; send(r);
 }
 const add = (p, n) => { p.score += n; p.gained += n; };
 function nextRound(r) {
   r.i++; clearTimeout(r.timer);
+  if (r.i === 0) r.quiz = trivias.find(t => t.id === r.lane) || trivias[Math.random() * trivias.length | 0];
   Object.assign(r, { word: '', letters: [], wrong: 0, turn: null, note: '', strokes: [] });
   for (const p of r.players.values()) Object.assign(p, { answer: null, gained: 0, solved: false });
   if (everyone(r).length) io.to(everyone(r)).emit('canvas', []);
-  if (r.i >= (r.mode === 'trivia' ? questions[r.lang].length : r.players.size)) { r.phase = 'end'; return send(r); }
+  if (r.i >= (r.mode === 'trivia' ? (r.quiz ? r.quiz.questions[r.lang].length : 0) : r.players.size)) { r.phase = 'end'; return send(r); }
   if (r.mode === 'trivia') return phase(r, 'question', TIME, () => reveal(r));
   if (r.mode === 'hangman') return phase(r, 'setword', 60000, () => reveal(r, ['noWord']));
   r.options = [...words[r.lang]].sort(() => Math.random() - 0.5).slice(0, 3);
@@ -87,7 +88,7 @@ function hang(r, p, text) {
 function advance(r) {
   if (r.phase === 'lobby' && r.players.size >= (r.mode === 'trivia' ? 1 : 2)) nextRound(r);
   else if (r.phase === 'reveal') nextRound(r);
-  else if (r.phase === 'end') { r.phase = 'lobby'; r.i = -1; r.word = ''; for (const p of r.players.values()) Object.assign(p, { score: 0, answer: null, solved: false }); send(r); }
+  else if (r.phase === 'end') { r.phase = 'lobby'; r.i = -1; r.quiz = null; r.word = ''; for (const p of r.players.values()) Object.assign(p, { score: 0, answer: null, solved: false }); send(r); }
 }
 
 io.on('connection', s => {
@@ -96,7 +97,7 @@ io.on('connection', s => {
   s.on('host', async (saved, cb) => {
     if (typeof cb !== 'function') return;
     let r = saved && rooms.get(saved.code);
-    if (!r || r.key !== saved.key) { r = { code: newCode(), key: randomUUID(), players: new Map(), mode: 'trivia', lang: 'en', phase: 'lobby', i: -1, deadline: 0, word: '', letters: [], wrong: 0, strokes: [], touched: Date.now() }; rooms.set(r.code, r); }
+    if (!r || r.key !== saved.key) { r = { code: newCode(), key: randomUUID(), players: new Map(), mode: 'trivia', lane: 'random', lang: 'en', phase: 'lobby', i: -1, deadline: 0, word: '', letters: [], wrong: 0, strokes: [], touched: Date.now() }; rooms.set(r.code, r); }
     room = r; r.tv = s.id;
     const url = `${process.env.VERCEL ? 'https://' + s.handshake.headers.host : BASE}/play.html?room=${r.code}`;
     cb({ code: r.code, key: r.key, url, qr: await QR.toDataURL(url, { width: 400, margin: 1 }) }); send(r); s.emit('canvas', r.strokes);
@@ -118,6 +119,7 @@ io.on('connection', s => {
   const acting = name => player && room.phase === name && player === actor(room);
   s.on('mode', m => { if (host() && room.phase === 'lobby' && ['trivia', 'hangman', 'draw'].includes(m)) { room.mode = m; send(room); } });
   s.on('lang', l => { if (host() && room.phase === 'lobby' && ['en', 'pt'].includes(l)) { room.lang = l; send(room); } });
+  s.on('lane', id => { if (host() && room.phase === 'lobby' && (id === 'random' || trivias.some(t => t.id === id))) { room.lane = id; send(room); } });
   s.on('next', () => { if (host()) advance(room); });
   s.on('answer', n => {
     if (!player || room.phase !== 'question' || player.answer !== null || ![0, 1, 2, 3].includes(n) || Date.now() > room.deadline) return;

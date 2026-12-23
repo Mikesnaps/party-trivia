@@ -19,9 +19,15 @@ function translate() {
   document.querySelectorAll('[data-t]').forEach(b => b.textContent = tr(b.dataset.t));
 }
 let color = 0, last = null, screen = '', drawing = false;
-['black', 'red', 'blue', 'green', 'eraser', 'clear'].forEach((name, i) => {
-  const b = el('button', tr(name), 'go'); b.dataset.t = name; b.onclick = () => i === 5 ? io_.emit('clear') : color = i; $('tools').append(b, ' ');
+// Numbers are positions in COLORS, listed here in the order shown.
+const swatches = [0, 10, 9, 1, 6, 5, 3, 2, 7, 8].map(i => {
+  const d = el('button', null, 'dot'); d.type = 'button'; d.style.background = COLORS[i]; d.onclick = () => pick(i, d); return d;
 });
+const dots = el('div', null, 'dots'); dots.append(...swatches);
+const tool = (key, run) => { const b = el('button', tr(key), 'go'); b.dataset.t = key; b.onclick = () => run(b); return b; };
+function pick(i, node) { color = i; [...$('tools').querySelectorAll('button')].forEach(x => x.classList.toggle('picked', x === node)); }
+$('tools').append(dots, tool('eraser', b => pick(4, b)), ' ', tool('clear', () => io_.emit('clear')));
+pick(0, swatches[0]);
 const pad = $('pad');
 const point = e => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
 pad.onpointerdown = e => { if (!drawing) return; pad.setPointerCapture(e.pointerId); last = point(e); };
@@ -50,7 +56,7 @@ io_.on('state', s => {
   $('tools').hidden = !drawing;
   const ask = s.phase === 'setword' && me.actor ? tr('secret') : s.phase === 'guessing' && me.myTurn ? tr('letter') : s.phase === 'drawing' && !me.actor && !me.solved ? tr('what') : '';
   $('entry').hidden = !ask; $('text').placeholder = ask;
-  if (s.phase === 'lobby') { if (me.vip) m.append(modePicker(io_, s.mode)); m.append(el('p', tr('game', tr(s.mode)))); m.append(el('h1', tr('in')), el('p', tr(me.vip ? 'startWhen' : 'waiting'))); next(tr('startGame')); }
+  if (s.phase === 'lobby') { if (me.vip) m.append(modePicker(io_, s.mode, s.lane, s.lanes)); m.append(el('p', tr('game', tr(s.mode)))); m.append(el('h1', tr('in')), el('p', tr(me.vip ? 'startWhen' : 'waiting'))); next(tr('startGame')); }
   else if (s.phase === 'end') { m.append(el('h1', tr('finished', s.players.findIndex(p => p.score === me.score) + 1))); next(tr('again')); }
   else if (s.mode !== 'trivia') {
     const t = el('p'); m.append(t);

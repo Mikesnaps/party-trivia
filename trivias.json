@@ -1,0 +1,1280 @@
+[
+ {
+  "id": "portugal",
+  "title": {
+   "en": "Portugal",
+   "pt": "Portugal"
+  },
+  "questions": {
+   "en": [
+    {
+     "q": "What is the capital of Portugal?",
+     "a": [
+      "Porto",
+      "Lisbon",
+      "Coimbra",
+      "Braga"
+     ],
+     "c": 1
+    },
+    {
+     "q": "What is the longest river in Portugal?",
+     "a": [
+      "Douro",
+      "Tagus",
+      "Mondego",
+      "Guadiana"
+     ],
+     "c": 1
+    },
+    {
+     "q": "In which year did Portugal become a republic?",
+     "a": [
+      "1890",
+      "1905",
+      "1910",
+      "1926"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Which Portuguese city is famous for its university founded in 1290?",
+     "a": [
+      "Aveiro",
+      "Coimbra",
+      "Faro",
+      "Évora"
+     ],
+     "c": 1
+    },
+    {
+     "q": "What is the highest mountain in mainland Portugal?",
+     "a": [
+      "Serra da Arrábida",
+      "Serra do Gerês",
+      "Serra da Estrela",
+      "Serra de Sintra"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Which ocean borders Portugal?",
+     "a": [
+      "Indian Ocean",
+      "Pacific Ocean",
+      "Atlantic Ocean",
+      "Arctic Ocean"
+     ],
+     "c": 2
+    },
+    {
+     "q": "What is the currency used in Portugal?",
+     "a": [
+      "Escudo",
+      "Euro",
+      "Pound",
+      "Franc"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Which two archipelagos are autonomous regions of Portugal?",
+     "a": [
+      "Madeira and Azores",
+      "Canary Islands and Madeira",
+      "Azores and Balearic Islands",
+      "Madeira and Cape Verde"
+     ],
+     "c": 0
+    },
+    {
+     "q": "What is the traditional Portuguese music genre known for its melancholic sound?",
+     "a": [
+      "Flamenco",
+      "Fado",
+      "Samba",
+      "Tango"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Which Portuguese explorer reached India by sea in 1498?",
+     "a": [
+      "Pedro Álvares Cabral",
+      "Ferdinand Magellan",
+      "Vasco da Gama",
+      "Bartolomeu Dias"
+     ],
+     "c": 2
+    }
+   ],
+   "pt": [
+    {
+     "q": "Qual é a capital de Portugal?",
+     "a": [
+      "Porto",
+      "Lisboa",
+      "Coimbra",
+      "Braga"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Qual é o rio mais longo de Portugal?",
+     "a": [
+      "Douro",
+      "Tejo",
+      "Mondego",
+      "Guadiana"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Em que ano se tornou Portugal uma república?",
+     "a": [
+      "1890",
+      "1905",
+      "1910",
+      "1926"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Que cidade portuguesa é famosa pela sua universidade fundada em 1290?",
+     "a": [
+      "Aveiro",
+      "Coimbra",
+      "Faro",
+      "Évora"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Qual é a montanha mais alta de Portugal continental?",
+     "a": [
+      "Serra da Arrábida",
+      "Serra do Gerês",
+      "Serra da Estrela",
+      "Serra de Sintra"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Que oceano banha Portugal?",
+     "a": [
+      "Oceano Índico",
+      "Oceano Pacífico",
+      "Oceano Atlântico",
+      "Oceano Ártico"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Qual é a moeda utilizada em Portugal?",
+     "a": [
+      "Escudo",
+      "Euro",
+      "Libra",
+      "Franco"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Quais são os dois arquipélagos que constituem regiões autónomas de Portugal?",
+     "a": [
+      "Madeira e Açores",
+      "Canárias e Madeira",
+      "Açores e Baleares",
+      "Madeira e Cabo Verde"
+     ],
+     "c": 0
+    },
+    {
+     "q": "Como se chama o género musical tradicional português conhecido pelo seu som melancólico?",
+     "a": [
+      "Flamenco",
+      "Fado",
+      "Samba",
+      "Tango"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Que navegador português chegou à Índia por via marítima em 1498?",
+     "a": [
+      "Pedro Álvares Cabral",
+      "Fernão de Magalhães",
+      "Vasco da Gama",
+      "Bartolomeu Dias"
+     ],
+     "c": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "portuguese-football",
+  "title": {
+   "en": "Portuguese Football",
+   "pt": "Futebol Português"
+  },
+  "questions": {
+   "en": [
+    {
+     "q": "In which year did Portugal win its first UEFA European Championship?",
+     "a": [
+      "2004",
+      "2012",
+      "2016",
+      "2020"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Which club plays its home games at Estádio da Luz?",
+     "a": [
+      "FC Porto",
+      "Sporting CP",
+      "SC Braga",
+      "SL Benfica"
+     ],
+     "c": 3
+    },
+    {
+     "q": "Which Portuguese player is famously known as CR7?",
+     "a": [
+      "Bernardo Silva",
+      "Cristiano Ronaldo",
+      "Bruno Fernandes",
+      "João Félix"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Which club won the UEFA Champions League in 2004 under José Mourinho?",
+     "a": [
+      "SL Benfica",
+      "Sporting CP",
+      "FC Porto",
+      "Boavista"
+     ],
+     "c": 2
+    },
+    {
+     "q": "What is the nickname of the Portuguese national football team?",
+     "a": [
+      "The Lions",
+      "The Selecção das Quinas",
+      "The Dragons",
+      "The Navigators"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Which Portuguese club is known as The Dragons?",
+     "a": [
+      "FC Porto",
+      "SL Benfica",
+      "Sporting CP",
+      "Vitória SC"
+     ],
+     "c": 0
+    },
+    {
+     "q": "Which Portuguese football legend won the Ballon d'Or in 2000?",
+     "a": [
+      "Luís Figo",
+      "Rui Costa",
+      "Deco",
+      "Pauleta"
+     ],
+     "c": 0
+    },
+    {
+     "q": "Which Portuguese club is nicknamed The Lions?",
+     "a": [
+      "FC Porto",
+      "Sporting CP",
+      "SL Benfica",
+      "SC Braga"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Who scored the winning goal for Portugal in the Euro 2016 final?",
+     "a": [
+      "Cristiano Ronaldo",
+      "Nani",
+      "Éder",
+      "Quaresma"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Which Portuguese club won the UEFA Europa League in 2011?",
+     "a": [
+      "Sporting CP",
+      "FC Porto",
+      "SL Benfica",
+      "SC Braga"
+     ],
+     "c": 1
+    }
+   ],
+   "pt": [
+    {
+     "q": "Em que ano venceu Portugal o seu primeiro Campeonato da Europa de futebol?",
+     "a": [
+      "2004",
+      "2012",
+      "2016",
+      "2020"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Que clube joga os seus jogos em casa no Estádio da Luz?",
+     "a": [
+      "FC Porto",
+      "Sporting CP",
+      "SC Braga",
+      "SL Benfica"
+     ],
+     "c": 3
+    },
+    {
+     "q": "Que jogador português é conhecido mundialmente como CR7?",
+     "a": [
+      "Bernardo Silva",
+      "Cristiano Ronaldo",
+      "Bruno Fernandes",
+      "João Félix"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Que clube venceu a Liga dos Campeões em 2004 sob o comando de José Mourinho?",
+     "a": [
+      "SL Benfica",
+      "Sporting CP",
+      "FC Porto",
+      "Boavista"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Qual é a alcunha da seleção nacional de futebol portuguesa?",
+     "a": [
+      "Os Leões",
+      "A Seleção das Quinas",
+      "Os Dragões",
+      "Os Navegadores"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Que clube português é conhecido como Os Dragões?",
+     "a": [
+      "FC Porto",
+      "SL Benfica",
+      "Sporting CP",
+      "Vitória SC"
+     ],
+     "c": 0
+    },
+    {
+     "q": "Que lenda do futebol português venceu a Bola de Ouro em 2000?",
+     "a": [
+      "Luís Figo",
+      "Rui Costa",
+      "Deco",
+      "Pauleta"
+     ],
+     "c": 0
+    },
+    {
+     "q": "Que clube português é conhecido como Os Leões?",
+     "a": [
+      "FC Porto",
+      "Sporting CP",
+      "SL Benfica",
+      "SC Braga"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Quem marcou o golo da vitória de Portugal na final do Euro 2016?",
+     "a": [
+      "Cristiano Ronaldo",
+      "Nani",
+      "Éder",
+      "Quaresma"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Que clube português venceu a Liga Europa em 2011?",
+     "a": [
+      "Sporting CP",
+      "FC Porto",
+      "SL Benfica",
+      "SC Braga"
+     ],
+     "c": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "general",
+  "title": {
+   "en": "General Knowledge",
+   "pt": "Cultura Geral"
+  },
+  "questions": {
+   "en": [
+    {
+     "q": "What is the largest planet in our solar system?",
+     "a": [
+      "Earth",
+      "Saturn",
+      "Jupiter",
+      "Neptune"
+     ],
+     "c": 2
+    },
+    {
+     "q": "How many continents are there?",
+     "a": [
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "c": 2
+    },
+    {
+     "q": "What is the capital of Japan?",
+     "a": [
+      "Kyoto",
+      "Tokyo",
+      "Osaka",
+      "Hiroshima"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Which animal is known as the King of the Jungle?",
+     "a": [
+      "Tiger",
+      "Elephant",
+      "Lion",
+      "Leopard"
+     ],
+     "c": 2
+    },
+    {
+     "q": "How many sides does a hexagon have?",
+     "a": [
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Which country invented pizza as we know it today?",
+     "a": [
+      "France",
+      "Greece",
+      "Italy",
+      "Spain"
+     ],
+     "c": 2
+    },
+    {
+     "q": "What is the smallest country in the world?",
+     "a": [
+      "Monaco",
+      "San Marino",
+      "Liechtenstein",
+      "Vatican City"
+     ],
+     "c": 3
+    },
+    {
+     "q": "Which language has the most native speakers worldwide?",
+     "a": [
+      "English",
+      "Spanish",
+      "Mandarin Chinese",
+      "Hindi"
+     ],
+     "c": 2
+    },
+    {
+     "q": "How many colors are traditionally named in a rainbow?",
+     "a": [
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Which planet is known as the Red Planet?",
+     "a": [
+      "Venus",
+      "Mars",
+      "Mercury",
+      "Saturn"
+     ],
+     "c": 1
+    }
+   ],
+   "pt": [
+    {
+     "q": "Qual é o maior planeta do nosso sistema solar?",
+     "a": [
+      "Terra",
+      "Saturno",
+      "Júpiter",
+      "Neptuno"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Quantos continentes existem?",
+     "a": [
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Qual é a capital do Japão?",
+     "a": [
+      "Quioto",
+      "Tóquio",
+      "Osaka",
+      "Hiroxima"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Que animal é conhecido como o Rei da Selva?",
+     "a": [
+      "Tigre",
+      "Elefante",
+      "Leão",
+      "Leopardo"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Quantos lados tem um hexágono?",
+     "a": [
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Em que país surgiu a pizza como a conhecemos hoje?",
+     "a": [
+      "França",
+      "Grécia",
+      "Itália",
+      "Espanha"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Qual é o país mais pequeno do mundo?",
+     "a": [
+      "Mónaco",
+      "São Marino",
+      "Liechtenstein",
+      "Cidade do Vaticano"
+     ],
+     "c": 3
+    },
+    {
+     "q": "Qual é a língua com mais falantes nativos no mundo?",
+     "a": [
+      "Inglês",
+      "Espanhol",
+      "Chinês mandarim",
+      "Hindi"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Quantas cores são tradicionalmente identificadas num arco-íris?",
+     "a": [
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Que planeta é conhecido como o Planeta Vermelho?",
+     "a": [
+      "Vénus",
+      "Marte",
+      "Mercúrio",
+      "Saturno"
+     ],
+     "c": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "portuguese-culture",
+  "title": {
+   "en": "Portuguese Culture",
+   "pt": "Cultura Portuguesa"
+  },
+  "questions": {
+   "en": [
+    {
+     "q": "What is the name of the famous Portuguese custard tart?",
+     "a": [
+      "Queijada",
+      "Pastel de Nata",
+      "Bola de Berlim",
+      "Pão de Ló"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Which Portuguese city is famous for its Francesinha?",
+     "a": [
+      "Lisbon",
+      "Faro",
+      "Porto",
+      "Braga"
+     ],
+     "c": 2
+    },
+    {
+     "q": "What is the traditional Portuguese dish made with salted cod?",
+     "a": [
+      "Caldo Verde",
+      "Bacalhau à Brás",
+      "Feijoada",
+      "Arroz Doce"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Which month are the popular Lisbon street festivals celebrated?",
+     "a": [
+      "January",
+      "March",
+      "June",
+      "September"
+     ],
+     "c": 2
+    },
+    {
+     "q": "What is the name of the famous bridge connecting Porto and Vila Nova de Gaia?",
+     "a": [
+      "25 de Abril Bridge",
+      "Vasco da Gama Bridge",
+      "Dom Luís I Bridge",
+      "Arrábida Bridge"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Which Portuguese region is famous for Port wine?",
+     "a": [
+      "Alentejo",
+      "Douro",
+      "Algarve",
+      "Minho"
+     ],
+     "c": 1
+    },
+    {
+     "q": "What is the traditional Portuguese soup made with kale and potatoes?",
+     "a": [
+      "Canja",
+      "Caldo Verde",
+      "Sopa da Pedra",
+      "Açorda"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Which Portuguese island is famous for its pineapple production?",
+     "a": [
+      "Porto Santo",
+      "São Miguel",
+      "Corvo",
+      "Flores"
+     ],
+     "c": 1
+    },
+    {
+     "q": "What is the name of the traditional Portuguese ceramic tiles?",
+     "a": [
+      "Azulejos",
+      "Mosaicos",
+      "Murais",
+      "Cerâmicas"
+     ],
+     "c": 0
+    },
+    {
+     "q": "Which Portuguese city is home to the famous Bom Jesus do Monte sanctuary?",
+     "a": [
+      "Guimarães",
+      "Braga",
+      "Viseu",
+      "Leiria"
+     ],
+     "c": 1
+    }
+   ],
+   "pt": [
+    {
+     "q": "Como se chama o famoso pastel de creme português?",
+     "a": [
+      "Queijada",
+      "Pastel de Nata",
+      "Bola de Berlim",
+      "Pão de Ló"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Que cidade portuguesa é famosa pela sua Francesinha?",
+     "a": [
+      "Lisboa",
+      "Faro",
+      "Porto",
+      "Braga"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Qual é o prato tradicional português feito com bacalhau salgado?",
+     "a": [
+      "Caldo Verde",
+      "Bacalhau à Brás",
+      "Feijoada",
+      "Arroz Doce"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Em que mês se realizam as populares festas dos Santos Populares em Lisboa?",
+     "a": [
+      "Janeiro",
+      "Março",
+      "Junho",
+      "Setembro"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Como se chama a famosa ponte que liga o Porto a Vila Nova de Gaia?",
+     "a": [
+      "Ponte 25 de Abril",
+      "Ponte Vasco da Gama",
+      "Ponte D. Luís I",
+      "Ponte da Arrábida"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Que região portuguesa é famosa pelo vinho do Porto?",
+     "a": [
+      "Alentejo",
+      "Douro",
+      "Algarve",
+      "Minho"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Como se chama a sopa tradicional portuguesa feita com couve-galega e batata?",
+     "a": [
+      "Canja",
+      "Caldo Verde",
+      "Sopa da Pedra",
+      "Açorda"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Que ilha portuguesa é famosa pela produção de ananás?",
+     "a": [
+      "Porto Santo",
+      "São Miguel",
+      "Corvo",
+      "Flores"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Como se chamam os quadrados de cerâmica pintados que revestem muitas fachadas portuguesas?",
+     "a": [
+      "Azulejos",
+      "Mosaicos",
+      "Murais",
+      "Cerâmicas"
+     ],
+     "c": 0
+    },
+    {
+     "q": "Em que cidade portuguesa se encontra o famoso Santuário do Bom Jesus do Monte?",
+     "a": [
+      "Guimarães",
+      "Braga",
+      "Viseu",
+      "Leiria"
+     ],
+     "c": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "world-football",
+  "title": {
+   "en": "World Football",
+   "pt": "Futebol Mundial"
+  },
+  "questions": {
+   "en": [
+    {
+     "q": "Which country has won the most FIFA World Cups in men's football?",
+     "a": [
+      "Germany",
+      "Argentina",
+      "Brazil",
+      "Italy"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Which country hosted the 2018 FIFA World Cup?",
+     "a": [
+      "Brazil",
+      "Russia",
+      "France",
+      "Qatar"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Which club is known as the Red Devils?",
+     "a": [
+      "Liverpool",
+      "Manchester City",
+      "Manchester United",
+      "Arsenal"
+     ],
+     "c": 2
+    },
+    {
+     "q": "How long is a standard football match, excluding added time?",
+     "a": [
+      "80 minutes",
+      "90 minutes",
+      "100 minutes",
+      "120 minutes"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Which country won the 2022 FIFA World Cup?",
+     "a": [
+      "France",
+      "Brazil",
+      "Argentina",
+      "Croatia"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Which player is nicknamed La Pulga?",
+     "a": [
+      "Neymar",
+      "Lionel Messi",
+      "Luis Suárez",
+      "Kylian Mbappé"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Which English club plays at Anfield?",
+     "a": [
+      "Chelsea",
+      "Arsenal",
+      "Liverpool",
+      "Everton"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Which country hosted the first FIFA World Cup in 1930?",
+     "a": [
+      "Italy",
+      "Uruguay",
+      "Brazil",
+      "France"
+     ],
+     "c": 1
+    },
+    {
+     "q": "How many players from one team are normally on the pitch at the start of a football match?",
+     "a": [
+      "9",
+      "10",
+      "11",
+      "12"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Which Italian club plays its home matches at the San Siro?",
+     "a": [
+      "Juventus",
+      "AS Roma",
+      "AC Milan and Inter Milan",
+      "Napoli"
+     ],
+     "c": 2
+    }
+   ],
+   "pt": [
+    {
+     "q": "Que país venceu mais Campeonatos do Mundo de futebol masculino?",
+     "a": [
+      "Alemanha",
+      "Argentina",
+      "Brasil",
+      "Itália"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Que país organizou o Campeonato do Mundo de 2018?",
+     "a": [
+      "Brasil",
+      "Rússia",
+      "França",
+      "Catar"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Que clube é conhecido como os Diabos Vermelhos?",
+     "a": [
+      "Liverpool",
+      "Manchester City",
+      "Manchester United",
+      "Arsenal"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Quanto tempo dura um jogo de futebol normal, sem contar com o tempo adicional?",
+     "a": [
+      "80 minutos",
+      "90 minutos",
+      "100 minutos",
+      "120 minutos"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Que país venceu o Campeonato do Mundo de 2022?",
+     "a": [
+      "França",
+      "Brasil",
+      "Argentina",
+      "Croácia"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Que jogador é conhecido pela alcunha La Pulga?",
+     "a": [
+      "Neymar",
+      "Lionel Messi",
+      "Luis Suárez",
+      "Kylian Mbappé"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Que clube inglês joga em Anfield?",
+     "a": [
+      "Chelsea",
+      "Arsenal",
+      "Liverpool",
+      "Everton"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Que país organizou o primeiro Campeonato do Mundo de futebol, em 1930?",
+     "a": [
+      "Itália",
+      "Uruguai",
+      "Brasil",
+      "França"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Quantos jogadores de uma equipa estão normalmente em campo no início de um jogo de futebol?",
+     "a": [
+      "9",
+      "10",
+      "11",
+      "12"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Que clube italiano partilha o Estádio San Siro com o Inter de Milão?",
+     "a": [
+      "Juventus",
+      "AS Roma",
+      "AC Milan",
+      "Napoli"
+     ],
+     "c": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "science-nature",
+  "title": {
+   "en": "Science & Nature",
+   "pt": "Ciência e Natureza"
+  },
+  "questions": {
+   "en": [
+    {
+     "q": "What gas do plants absorb from the atmosphere?",
+     "a": [
+      "Oxygen",
+      "Nitrogen",
+      "Carbon dioxide",
+      "Hydrogen"
+     ],
+     "c": 2
+    },
+    {
+     "q": "How many bones does an average adult human have?",
+     "a": [
+      "186",
+      "206",
+      "226",
+      "246"
+     ],
+     "c": 1
+    },
+    {
+     "q": "What is the chemical symbol for gold?",
+     "a": [
+      "Ag",
+      "Go",
+      "Au",
+      "Gd"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Which is the closest star to Earth?",
+     "a": [
+      "Sirius",
+      "Proxima Centauri",
+      "The Sun",
+      "Polaris"
+     ],
+     "c": 2
+    },
+    {
+     "q": "What is the fastest land animal?",
+     "a": [
+      "Lion",
+      "Horse",
+      "Cheetah",
+      "Leopard"
+     ],
+     "c": 2
+    },
+    {
+     "q": "What is the boiling point of water at sea level?",
+     "a": [
+      "50°C",
+      "75°C",
+      "100°C",
+      "125°C"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Which organ pumps blood around the human body?",
+     "a": [
+      "Lungs",
+      "Liver",
+      "Heart",
+      "Kidneys"
+     ],
+     "c": 2
+    },
+    {
+     "q": "What is the largest mammal in the world?",
+     "a": [
+      "African Elephant",
+      "Blue Whale",
+      "Giraffe",
+      "Orca"
+     ],
+     "c": 1
+    },
+    {
+     "q": "How many legs does a spider have?",
+     "a": [
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Which planet has the most prominent ring system?",
+     "a": [
+      "Mars",
+      "Jupiter",
+      "Saturn",
+      "Uranus"
+     ],
+     "c": 2
+    }
+   ],
+   "pt": [
+    {
+     "q": "Que gás absorvem as plantas da atmosfera?",
+     "a": [
+      "Oxigénio",
+      "Azoto",
+      "Dióxido de carbono",
+      "Hidrogénio"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Quantos ossos tem, em média, um adulto humano?",
+     "a": [
+      "186",
+      "206",
+      "226",
+      "246"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Qual é o símbolo químico do ouro?",
+     "a": [
+      "Ag",
+      "Go",
+      "Au",
+      "Gd"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Qual é a estrela mais próxima da Terra?",
+     "a": [
+      "Sírio",
+      "Próxima Centauri",
+      "O Sol",
+      "Estrela Polar"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Qual é o animal terrestre mais rápido do mundo?",
+     "a": [
+      "Leão",
+      "Cavalo",
+      "Chita",
+      "Leopardo"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Qual é o ponto de ebulição da água ao nível do mar?",
+     "a": [
+      "50°C",
+      "75°C",
+      "100°C",
+      "125°C"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Que órgão bombeia o sangue pelo corpo humano?",
+     "a": [
+      "Pulmões",
+      "Fígado",
+      "Coração",
+      "Rins"
+     ],
+     "c": 2
+    },
+    {
+     "q": "Qual é o maior mamífero do mundo?",
+     "a": [
+      "Elefante-africano",
+      "Baleia-azul",
+      "Girafa",
+      "Orca"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Quantas patas tem uma aranha?",
+     "a": [
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "c": 1
+    },
+    {
+     "q": "Que planeta tem o sistema de anéis mais destacado?",
+     "a": [
+      "Marte",
+      "Júpiter",
+      "Saturno",
+      "Urano"
+     ],
+     "c": 2
+    }
+   ]
+  }
+ }
+]
